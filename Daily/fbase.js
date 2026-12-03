@@ -39,6 +39,19 @@ async function saveSettings(gameId) {
 }
 window.saveSettings = saveSettings;
 
+async function addGame() {
+    const link = document.querySelector("#linkIn").value.trim();
+    const name = document.querySelector("#nameIn").value.trim();
+    const id = document.querySelector("#idIn").value.trim();
+    document.querySelector("#addscreen").style.transform = "";
+    if (!link || !name || !id) return;
+    await setDoc(doc(db, "Games", id), {
+        Link: link,
+        Name: name,
+    });
+}
+window.addGame = addGame;
+
 function makeblock(game){
     const max = game.MaxScore ?? "";
     const scoreLow = game.ScoreLow ?? false;
@@ -98,7 +111,6 @@ async function init() {
             
     });
     document.querySelector("#plus").addEventListener("click", () => {
-        console.log("Test")
         document.querySelector("#addscreen").style.transform = "scale(1)"
     });
     const reorderonclick = document.querySelectorAll(".reoderonclick")
@@ -170,4 +182,7 @@ function reorderbycomplete() {
         
     if (plus) maincon.append(plus);
 }
+
+
+
 init();

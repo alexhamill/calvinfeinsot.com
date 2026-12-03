@@ -37,7 +37,28 @@
         <span class="right">Alex</span>
     </span>
     </label>
-    <div id="addscreen"><div id="addbox"></div></div>
+    <div id="addscreen">
+    <div id="addbox">
+                <form id="addform">
+                    <h1 style="text-align: center;"> Add New Game!</h1>
+                <label>
+                    My naming conventions are: Link is a String of the link(so just the link),
+                     Name is whatever you want displayed so i normally do caps and spaces or whatever, 
+                     and ID cant have any special characters so I avoid spaced but I do caps the first letter  
+                </label>
+                <br>
+                <label for="linkIn">Link:</label>
+                <input type="text" id="linkIn"></input>
+                <br>
+                <label for="nameIn" >Name:</label>
+                <input type="text" id="nameIn" placeholder="Name"></input>
+                <br>
+                <label for="idIn">ID:</label>
+                <input type="text" id="idIn"></input>
+                <br>
+                <input type="button" value="Save" onclick="addGame()">
+            </form>
+    </div></div>
     <script type="module" src="fbase.js" defer></script>
 
 </body>
